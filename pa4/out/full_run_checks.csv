@@ -1,0 +1,42 @@
+run_type,check_group,check_name,kind,expected,actual,passed,note
+full,input,input_file,info,,online_retail_II_combined.tsv,,
+full,input,input_bytes,assert,93170518,93170518,True,
+full,input,input_sha256,info,,b66686d5c7643681cd0155f8b9af3635aedee7a106740b221cdffcf59730177a,,
+full,input,input_lines_including_header,assert,1067372,1067372,True,
+full,input,header_columns,assert,8,8,True,
+full,input,upstream_source_bytes:online_retail_II.xlsx,info,,45622278,,
+full,input,upstream_source_bytes:online+retail+ii.zip,info,,45622418,,
+full,rows,raw_rows_read,assert,1067371,1067371,True,
+full,rows,cast_failures,assert,0,0,True,
+full,rows,rows_after_cleaning,assert,1067371,1067371,True,No rows are removed; problems are flagged
+full,rows,rows_removed_by_quality_rules,assert,0,0,True,
+full,rows,rows_completed_purchases,info,,1041671,,NOT flag_bad_qty_price; used for completed-purchase revenue
+full,rows,rows_with_customer_id,info,,824364,,NOT flag_missing_customer; used for customer-level work
+full,quality,missing_customer_id,assert,243007,243007,True,Matches PA3 quality_checks.csv
+full,quality,nonpositive_or_missing_qty_price,assert,25700,25700,True,Matches PA3 quality_checks.csv
+full,quality,overlap_q2_and_q3,assert,6885,6885,True,Matches PA3 quality_checks.csv
+full,quality,cancellation_rows,assert,19494,19494,True,Matches PA3 quality_checks.csv
+full,quality,exact_duplicate_extra_copies,assert,34335,34335,True,Matches PA3 quality_checks.csv
+full,parquet,parquet_rows,assert,1067371,1067371,True,
+full,parquet,parquet_schema_matches_contract,assert,True,True,True,
+full,parquet,parquet_files,assert,8,8,True,
+full,parquet,parquet_bytes,info,,8956113,,
+full,parquet,parquet_read_partitions,info,,8,,
+full,totals,net_revenue_gbp,info,,19287250.57,,Sum of quantity * price over all rows
+full,totals,completed_purchase_revenue_gbp,info,,20972968.14,,Same sum over rows with NOT flag_bad_qty_price
+full,totals,net_quantity_units,info,,10608492,,
+full,totals,distinct_invoices,info,,53628,,
+full,totals,distinct_stock_codes,assert,5305,5305,True,
+full,totals,distinct_customers,info,,5942,,
+full,totals,distinct_countries,assert,43,43,True,
+full,totals,first_invoice_date,info,,2009-12-01 07:45:00,,Formatted in Spark (UTC session time zone)
+full,totals,last_invoice_date,info,,2011-12-09 12:50:00,,Formatted in Spark (UTC session time zone)
+full,analysis_1,output_rows,assert,5305,5305,True,One row per distinct stock_code
+full,analysis_1,sum_of_counts_equals_rows,assert,1067371,1067371,True,
+full,analysis_1,top20_matches_pa2,assert,True,True,True,
+full,analysis_2,countries_ranked,assert,43,43,True,Every country gets a top 3
+full,analysis_2,max_rank,assert,3,3,True,
+full,analysis_2,ranks_have_no_gaps,assert,True,True,True,
+full,join,sample_comparison_covers_population:country,assert,1067371,1067371,True,
+full,join,sample_comparison_covers_population:flag_missing_customer,assert,1067371,1067371,True,
+full,join,sample_comparison_covers_population:is_cancellation,assert,1067371,1067371,True,

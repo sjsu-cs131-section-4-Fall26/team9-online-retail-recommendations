@@ -1,0 +1,13 @@
+position,column,type,nullable,meaning
+1,invoice,string,True,Invoice number; a leading C marks a cancellation
+2,stock_code,string,True,Product code; unchanged (not trimmed or re-cased)
+3,description,string,True,Product name; literal text
+4,quantity,int,True,Units on the invoice line; negative for returns
+5,invoice_date,timestamp,True,"Invoice timestamp, UTC session time zone"
+6,price,double,True,"Price per unit, GBP"
+7,customer_id,string,True,Customer identifier; null when missing
+8,country,string,True,Customer's country; unchanged
+9,revenue,double,True,"quantity * price, GBP; negative for returns"
+10,is_cancellation,boolean,True,invoice starts with C
+11,flag_missing_customer,boolean,True,customer_id is null or blank
+12,flag_bad_qty_price,boolean,True,quantity or price is null or <= 0

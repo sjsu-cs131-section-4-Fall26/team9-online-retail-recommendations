@@ -41,3 +41,12 @@ pa3/out/*
 !pa3/out/sample_comparison.csv
 !pa3/out/benchmark.csv
 !pa3/data/sample/online_retail_sample.tsv
+
+# ---- Project Assignment 4 ----
+# Parquet, Spark logs, and sample-run outputs are generated locally and never committed.
+pa4/data/
+pa4/logs/
+# Re-include the PA4 result CSVs and figures (overrides global *.csv and out/)
+!pa4/out/
+!pa4/out/*.csv
+pa4/out/sample_run/
