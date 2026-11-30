@@ -183,6 +183,14 @@ The Parquet files (`pa3/data/parquet/`, `pa3/data/dev_sample_20pct/`) and Spark'
 (`pa3/logs/spark_jvm.log`) are generated locally and gitignored. The 20% development sample depends on the number
 of CPU cores, so its row count can differ slightly between machines; every other result is the same on any machine.
 
+## Project Assignment 4 (full-data pipeline and benchmark)
+
+The PA4 notebook is [`pa4/notebooks/pa4_pyspark.ipynb`](pa4/notebooks/pa4_pyspark.ipynb). It runs the PA3 preparation
+on the full dataset, writes a fixed 8-file Parquet layout, records every full-run check in
+`pa4/out/full_run_checks.csv`, and holds the PA4 benchmark, additional analysis, validation, and chart sections.
+Setup, the regeneration command, the prepared Parquet schema, and the handoff notes are in
+[`pa4/README.md`](pa4/README.md).
+
 ## Repository and Git Hygiene
 
 - The full dataset is excluded from Git.
@@ -203,6 +211,7 @@ of CPU cores, so its row count can differ slightly between machines; every other
 - [Submission Checklist](reports/SUBMISSION_CHECKLIST.md)
 - [PA3 README](pa3/README.md)
 - [PA3 Technical Report](pa3/docs/technical_report.pdf)
+- [PA4 README](pa4/README.md)
 - [PA3 Submission Summary](pa3/submission_summary.txt)
 
 ## Team
