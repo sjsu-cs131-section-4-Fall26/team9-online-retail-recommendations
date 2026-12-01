@@ -31,7 +31,8 @@ pa4/
   out/figures/                     report figures 1-4 made from the CSVs (Section 17)
 ```
 
-Generated locally and gitignored: `pa4/data/` (the prepared Parquet and the 20% sample) and `pa4/out/sample_run/`.
+Generated locally and gitignored: `pa4/data/` (the prepared Parquet and the 20% sample), `pa4/out/sample_run/`, and
+`pa4/logs/` (Spark JVM log).
 
 ## Environment used for the committed results
 
@@ -85,7 +86,7 @@ jupyter nbconvert --to notebook --execute --inplace \
 ```
 
 Or open `pa4_pyspark.ipynb` in Jupyter with the **PA3 (PySpark)** kernel and choose **Restart & Run All**. The full
-run takes about one minute on the machine above.
+run takes under two minutes on the machine above.
 
 **Test on the sample first.** Point `PA4_DATA_PATH` at `pa3/data/sample/online_retail_sample.tsv`. A sample run
 writes only to `pa4/out/sample_run/` and `pa4/data/parquet/sample_run/`, so it never overwrites the full-data
@@ -149,6 +150,9 @@ None. All 1,067,371 rows are in the prepared Parquet. Problems are flags, and ea
 - Timer: from `spark.read.parquet(...)` to `.collect()` of the complete result. SparkSession startup, the data
   preparation, CSV writing, and charting are outside it.
 - Three runs per approach, all six in one SparkSession on the machine above, no `cache()` or `persist()`.
+- Committed result: both approaches return the same 5,305 rows (`benchmark_comparison.csv`: 0 differing rows,
+  `result_verified = True`). AQE coalesced every shuffle to 1 partition in all six runs, so the setting made no
+  practical difference; medians were 0.53 s (8) and 0.36 s (32), with overlapping ranges. Section 18 explains.
 
 ## AI use
 
