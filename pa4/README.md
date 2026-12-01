@@ -24,7 +24,11 @@ pa4/
   out/sample_comparison.csv        20% development sample vs. full data
   out/analysis_1.csv               Analysis 1, stock-code frequency (the benchmark question)
   out/analysis_2.csv               Analysis 2, top 3 stock codes per country (window)
-  out/figures/                     report figures made from the CSVs (Section 17)
+  out/benchmark_full.csv           six timed runs, 3 per approach (Sections 13 and 15)
+  out/benchmark_run_log.csv        run order, session, start time, and partitions used after AQE for each run
+  out/benchmark_comparison.csv     8 vs. 32 partitions, every output row compared (Section 15)
+  out/additional_analysis.csv      completed-purchase revenue by country (Section 14)
+  out/figures/                     report figures 1-4 made from the CSVs (Section 17)
 ```
 
 Generated locally and gitignored: `pa4/data/` (the prepared Parquet and the 20% sample) and `pa4/out/sample_run/`.
