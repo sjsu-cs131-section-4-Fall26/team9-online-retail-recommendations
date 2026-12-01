@@ -19,6 +19,7 @@ logs/
 # Local/editor files
 .venv/
 .DS_Store
+.idea/
 *.swp
 *.swo
 

@@ -1,6 +1,6 @@
 # Team 9 - Online Retail II
 
-This repository contains the UNIX exploration and SED/AWK cleaning pipelines for CS 131 Project Assignment 2 and the PySpark, Parquet, and DuckDB notebook for Project Assignment 3, using the UCI Online Retail II dataset.
+This repository contains the UNIX exploration and SED/AWK cleaning pipelines for CS 131 Project Assignment 2, the PySpark, Parquet, and DuckDB notebook for Project Assignment 3, and the full-data PySpark pipeline, benchmark, and final report for Project Assignment 4, using the UCI Online Retail II dataset.
 
 ## Repository Structure
 
@@ -21,10 +21,17 @@ This repository contains the UNIX exploration and SED/AWK cleaning pipelines for
     ├── data/sample/online_retail_sample.tsv # 1,000-record sample for PA3 test runs
     ├── docs/technical_report.pdf  # PA3 technical report
     └── out/                       # PA3 result CSVs
+└── pa4/
+    ├── README.md                  # PA4 setup, regeneration command, Parquet handoff, benchmark setup
+    ├── requirements.txt           # Python packages for the PA4 notebook
+    ├── notebooks/pa4_pyspark.ipynb
+    ├── scripts/xlsx_to_tsv.py     # Builds the combined TSV from the UCI workbook
+    ├── docs/final_report.pdf      # PA4 final report
+    └── out/                       # PA4 result CSVs and figures
 ```
 
 Generated folders that are not committed: `out/` and `logs/` (PA2 scripts), `pa3/data/parquet/`,
-`pa3/data/dev_sample_20pct/`, `pa3/logs/`, and `.venv/`.
+`pa3/data/dev_sample_20pct/`, `pa3/logs/`, `pa4/data/`, `pa4/logs/`, `pa4/out/sample_run/`, and `.venv/`.
 
 ## Dataset
 
@@ -189,12 +196,12 @@ The PA4 notebook is [`pa4/notebooks/pa4_pyspark.ipynb`](pa4/notebooks/pa4_pyspar
 on the full dataset, writes a fixed 8-file Parquet layout, records every full-run check in
 `pa4/out/full_run_checks.csv`, and holds the PA4 benchmark, additional analysis, validation, and chart sections.
 Setup, the regeneration command, the prepared Parquet schema, and the handoff notes are in
-[`pa4/README.md`](pa4/README.md).
+[`pa4/README.md`](pa4/README.md). The final report is [`pa4/docs/final_report.pdf`](pa4/docs/final_report.pdf).
 
 ## Repository and Git Hygiene
 
 - The full dataset is excluded from Git.
-- PA3 Parquet files, Spark logs, and the `.venv/` environment are excluded from Git; only the five PA3 result CSVs in `pa3/out/` are committed.
+- PA3 and PA4 Parquet files, Spark logs, and the `.venv/` environment are excluded from Git; only the result CSVs in `pa3/out/` and `pa4/out/` (and the PA4 figures) are committed.
 - Generated `out/` and `logs/` directories are excluded from Git.
 - The required 1,000-record sample is committed under `data/samples/` (PA2) and `pa3/data/sample/` (PA3).
 - `.gitattributes` keeps every text file in LF line endings, so the shell scripts and TSV files work the same on
@@ -212,6 +219,7 @@ Setup, the regeneration command, the prepared Parquet schema, and the handoff no
 - [PA3 README](pa3/README.md)
 - [PA3 Technical Report](pa3/docs/technical_report.pdf)
 - [PA4 README](pa4/README.md)
+- [PA4 Final Report](pa4/docs/final_report.pdf)
 - [PA3 Submission Summary](pa3/submission_summary.txt)
 
 ## Team
