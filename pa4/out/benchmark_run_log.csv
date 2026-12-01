@@ -1,7 +1,7 @@
 session_run_order,approach,run,started_at_utc,spark_app_id,shuffle_partitions_setting,aqe_enabled,partitions_used_per_shuffle,rows_differing_from_section_9
-1,pyspark_8_shuffle_partitions,1,2026-12-01T03:32:20+00:00,local-1796095880566,8,true,1; 1,0
-2,pyspark_8_shuffle_partitions,2,2026-12-01T03:32:22+00:00,local-1796095880566,8,true,1; 1,0
-3,pyspark_8_shuffle_partitions,3,2026-12-01T03:32:22+00:00,local-1796095880566,8,true,1; 1,0
-4,pyspark_32_shuffle_partitions,1,2026-12-01T03:32:26+00:00,local-1796095880566,32,true,1; 1,0
-5,pyspark_32_shuffle_partitions,2,2026-12-01T03:32:27+00:00,local-1796095880566,32,true,1; 1,0
-6,pyspark_32_shuffle_partitions,3,2026-12-01T03:32:27+00:00,local-1796095880566,32,true,1; 1,0
+1,pyspark_8_shuffle_partitions,1,2026-12-01T05:11:27+00:00,local-1796101810494,8,true,1; 1,0
+2,pyspark_8_shuffle_partitions,2,2026-12-01T05:11:28+00:00,local-1796101810494,8,true,1; 1,0
+3,pyspark_8_shuffle_partitions,3,2026-12-01T05:11:28+00:00,local-1796101810494,8,true,1; 1,0
+4,pyspark_32_shuffle_partitions,1,2026-12-01T05:11:31+00:00,local-1796101810494,32,true,1; 1,0
+5,pyspark_32_shuffle_partitions,2,2026-12-01T05:11:32+00:00,local-1796101810494,32,true,1; 1,0
+6,pyspark_32_shuffle_partitions,3,2026-12-01T05:11:33+00:00,local-1796101810494,32,true,1; 1,0
