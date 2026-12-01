@@ -1,0 +1,7 @@
+approach,run,input_rows,input_bytes,elapsed_seconds,output_rows,result_verified,job_id
+pyspark_8_shuffle_partitions,1,1067371,8956113,2.02,5305,True,local
+pyspark_8_shuffle_partitions,2,1067371,8956113,0.6673,5305,True,local
+pyspark_8_shuffle_partitions,3,1067371,8956113,0.3151,5305,True,local
+pyspark_32_shuffle_partitions,1,1067371,8956113,0.54,5305,True,local
+pyspark_32_shuffle_partitions,2,1067371,8956113,0.2489,5305,True,local
+pyspark_32_shuffle_partitions,3,1067371,8956113,1.3909,5305,True,local
